@@ -223,3 +223,24 @@ image_minifier:
   pngquant: false                    # 开启为有损压缩（会掉色），保持关闭
   progressive: false                 # jpg 不转渐进式，避免首屏加载体验变化
   silent: false
+
+# Special Post Render | 单篇文章 / 特殊页面 CSS 渲染插件
+# 脚本：scripts/special-post-render.js（内置预设：diary-paper 手账纸张、neon-cyber 赛博霓虹、ink-wash 水墨国风）
+# 用法：在文章 front-matter 中添加 `special_post: 预设名`，或 `special_post: true` 使用默认预设；
+#       也可加 `special_css: |` 直接写该篇文章专属 CSS。普通文章不加这些字段则完全不受影响。
+special_post:
+  enable: true
+  default_preset: diary-paper   # 当文章写 special_post: true 时使用的预设
+  scope: true                   # 自动把 CSS 选择器限制在当前特殊页容器内，避免污染其他页面（含 Swup 换页）
+
+  # 可选：不修改文章 front-matter 时，也可在这里按 slug / 文件名（不含 .md）指定文章使用的预设
+  posts: {}
+  # 示例：
+  # posts:
+  #   my-special-post: neon-cyber
+
+  # 可选：在此新增自定义预设或覆盖同名内置预设（支持 css 内联样式与 file 外部 CSS 路径）
+  # presets:
+  #   my-theme:
+  #     css: |
+  #       .article-content p { font-size: 18px; }
